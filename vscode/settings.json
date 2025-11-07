@@ -186,7 +186,16 @@
     // Copilot
     "chat.commandCenter.enabled": true,
     "github.copilot.enable": {
-        "*": true
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "python": true,
+        "toml": true,
+        "jsonc": true,
+        "ini": true,
+        "yaml": true,
+        "Log": true
     },
     "github.copilot.nextEditSuggestions.enabled": true,
     "chat.agent.maxRequests": 100,
@@ -197,6 +206,31 @@
     "editor.inlineSuggest.edits.allowCodeShifting": "always", // 'always', 'horizontal', 'never'
     "editor.inlineSuggest.edits.renderSideBySide": "auto", // 'auto', 'never'
     "editor.inlineSuggest.syntaxHighlightingEnabled": true,
+
+    // Disable Copilot Completions in Scopes
+    "disable-copilot-comment-completions.contentRules": [
+        // Python 'import' and 'from' statements
+        {
+            "type": "string",
+            "mode": "startsWith",
+            "value": "import "
+        },
+        {
+            "type": "string",
+            "mode": "startsWith",
+            "value": "from "
+        }
+    ],
+
+    "disable-copilot-comment-completions.textMateRules": [
+        // Python 'import' statements
+        {
+            "type": "regexp",
+            "value": {
+            "source": "^meta\\.import\\.py$"
+            }
+        },
+    ],
 
 
     //-----------------
@@ -267,7 +301,10 @@
         { "before": ["<leader>", "t"], "commands": ["workbench.action.gotoSymbol"] },
 
         // Use semicolon to open the command palette (Ctrl-Shift-P)
-        { "before": [";"], "commands": ["workbench.action.showCommands"] },
+        //{ "before": [";"], "commands": ["workbench.action.showCommands"] },
+
+        // Use 'rf' to run ruff autofix on the current file
+        { "before": [";"], "commands": ["ruff.executeAutofix"] },
     ],
 
     "vim.visualModeKeyBindings": [

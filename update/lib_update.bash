@@ -17,6 +17,53 @@ function confirm_yn {
   esac
 }
 
+function env_prepend {
+  local var_name="$1"
+  local prepend_value="$2"
+  local current_value="${!var_name}"
+
+  export "$var_name=${prepend_value}:${current_value}"
+}
+
+function env_append {
+  local var_name="$1"
+  local append_value="$2"
+  local current_value="${!var_name}"
+
+  export "$var_name=${current_value}:${append_value}"
+}
+
+function activate_local_prefix {
+	# Do nothing is no local prefix is defined
+	[[ -z "$LOCAL_PREFIX" ]] && return 1
+
+	###############
+	# Set up local prefix
+
+	# Add local usr folder to path
+	env_prepend PATH "${LOCAL_PREFIX}/bin"
+
+	# Add local lib folder to library path
+	env_prepend LD_LIBRARY_PATH "${LOCAL_PREFIX}/lib64:${LOCAL_PREFIX}/lib"
+	env_prepend LIBRARY_PATH "${LOCAL_PREFIX}/lib64:${LOCAL_PREFIX}/lib"
+
+	env_append PKG_CONFIG_PATH "${LOCAL_PREFIX}/lib/pkgconfig"
+
+	# Add local include path to CPATH
+	env_prepend CPATH "${LOCAL_PREFIX}/include"
+	env_prepend C_INCLUDE_PATH "${LOCAL_PREFIX}/include"
+	env_prepend CPLUS_INCLUDE_PATH "${LOCAL_PREFIX}/include"
+
+	# Add local docs to man paths
+	env_prepend MANPATH "${LOCAL_PREFIX}/share/man"
+	env_prepend INFOPATH "${LOCAL_PREFIX}/share/man"
+
+  export CFLAGS="-I${LOCAL_PREFIX}/include"
+  export CPPFLAGS="-I${LOCAL_PREFIX}/include"
+  export LDFLAGS="-L${LOCAL_PREFIX}/lib:-L${LOCAL_PREFIX}/lib64"
+}
+
+
 
 #################
 
@@ -31,6 +78,7 @@ if [[ -z "$LOCAL_PREFIX" ]]; then
     || exit -2
   export LOCAL_PREFIX="/usr/local"
 fi
+activate_local_prefix
 
 # Save current PWD
 export OLD_PWD="$PWD"
@@ -126,7 +174,7 @@ function github_clone {
   mkdir "$dest"
 
   # Clone
-  git clone -b "$ver" "ssh://git@github.com/$repo" "$dest"
+  git clone -b "$ver" "https://github.com/${repo}.git" "$dest"
   echo "Clone finished."
 
   # CD to repo (hack: assume its the only folder)

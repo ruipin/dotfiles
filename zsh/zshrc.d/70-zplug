@@ -50,14 +50,14 @@ function load_plugins {
 	# Cygwin doesn't really like zsh-async
 	[[ "$ZSH_OS" != *"cygwin"* ]] && _zplug "mafredri/zsh-async", defer:2
 
-	_zplug "zsh-users/zsh-syntax-highlighting", defer:2
 	_zplug "zsh-users/zsh-history-substring-search", defer:2
+	_zplug "zsh-users/zsh-syntax-highlighting", defer:2
 	_zplug "zsh-users/zsh-completions", defer:2
 	#_zplug "zsh-users/zsh-autosuggestions"
 	#_zplug "rupa/z", use:z.sh # Disabled as it slows down Zsh quite a bit
 	_zplug "ruipin/zsh-mkprompt", defer:2
 
-	
+
 	unfunction _zplug
 	case "$type" in
 	0)

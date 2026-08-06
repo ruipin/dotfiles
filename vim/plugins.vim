@@ -112,9 +112,11 @@ endif
 	"""""""""""""""
 	" Other plugins
 
-	" Needed for solarized theme
-	if has('nvim-0.10')
+	" Treesitter syntax highlighting
+	if has('nvim-0.12')
 		call s:PlugMinimal('nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'})
+	elseif has('nvim-0.10')
+		call s:PlugMinimal('nvim-treesitter/nvim-treesitter', {'branch': 'master', 'do': ':TSUpdate'})
 	endif
 
 	" Vim-Signature: Show marks
@@ -166,6 +168,14 @@ endif
 " Done
 call plug#end()
 
-if has('nvim-0.10')
+if has('nvim-0.12')
+	lua << EOF
+vim.api.nvim_create_autocmd('FileType', {
+	callback = function(args)
+		pcall(vim.treesitter.start, args.buf)
+	end,
+})
+EOF
+elseif has('nvim-0.10')
 	lua require'nvim-treesitter.configs'.setup{highlight={enable=true}}
 endif

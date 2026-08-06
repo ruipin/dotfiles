@@ -6,14 +6,18 @@
 """""""""""""""""""""""""""""""""""""""""
 
 if has('nvim-0.10')
-	Plug 'shaunsingh/solarized.nvim'
+	"Plug 'shaunsingh/solarized.nvim'
 	"Plug 'maxmx03/solarized.nvim'
 	"Plug 'ishan9299/nvim-solarized-lua'
+	Plug 'calind/selenized.nvim'
 elseif has('nvim')
 	Plug 'iCyMind/NeoSolarized'
 else
 	Plug 'altercation/vim-colors-solarized'
 endif
+
+" Enable true colors
+set termguicolors
 
 " Background color
 set background=dark
@@ -22,7 +26,9 @@ set background=dark
 autocmd VimEnter * call SetColorScheme()
 function SetColorScheme()
 	" Color Scheme
-	if has('nvim') && !has('nvim-0.10')
+	if has('nvim-0.10')
+		colorscheme selenized
+	elseif has('nvim')
 		colorscheme NeoSolarized
 	else
 		colorscheme solarized

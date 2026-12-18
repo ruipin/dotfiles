@@ -1,34 +1,40 @@
 #!/usr/bin/env bash
+# Link local skills and install renamed copies of pinned upstream skills.
 set -euo pipefail
 
-if (( $# > 1 )) || [[ $# == 1 && $1 != --force ]]; then
+if (($# > 1)) || [[ $# == 1 && $1 != --force ]]; then
     echo "Usage: $0 [--force]" >&2
     exit 2
 fi
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 skills="$HOME/.agents/skills"
-mkdir -p -- "$HOME/.codex" "$skills"
 
 # Keep links relocatable and let ln report a conflict if a destination is occupied.
 link_relative() {
-    if [[ ! -L "$2" || ! "$2" -ef "$1" ]]; then
-        ln -srT -- "$1" "$2"
+    local source_path=$1 destination=$2
+
+    if [[ ! -L "$destination" || ! "$destination" -ef "$source_path" ]]; then
+        ln -srT -- "$source_path" "$destination"
     fi
 }
 
+mkdir -p -- "$HOME/.codex" "$skills"
 link_relative "$root/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
-# Use the upstream revisions pinned by this dotfiles checkout.
 git -C "$root" submodule update --init -- upstream/
 
-# The converted Anthropic skill already declares its installed name.
-mkdir -p -- "$skills/anthropic"
-link_relative "$root/skills/anthropic/code-simplifier" "$skills/anthropic/code-simplifier"
+# Local skills already declare their installed names.
+for skill in anthropic/code-simplifier ruipin/adversarial-engineering-team ruipin/readable-code; do
+    mkdir -p -- "$skills/${skill%/*}"
+    link_relative "$root/skills/$skill" "$skills/$skill"
+done
 
-# Keep author-specific names and cross-references in installed copies.
+# Upstream copies need author-specific names and matching cross-references.
 python3 "$root/lib/install_renamed_skills.py" "$@" \
-    --path "$root/upstream/alirezarezvani/engineering-team/skills" --author alirezarezvani
+    --author alirezarezvani \
+    --path "$root/upstream/alirezarezvani/engineering-team/skills"
 
 python3 "$root/lib/install_renamed_skills.py" "$@" \
-    --path "$root/upstream/dkstm95-code-simplifier/skills/simplify" --author dkstm95 --as code-simplifier
+    --author dkstm95 --as code-simplifier \
+    --path "$root/upstream/dkstm95-code-simplifier/skills/simplify"

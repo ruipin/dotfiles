@@ -1,0 +1,6 @@
+[submodule "alirezarezvani"]
+	path = ai/upstream/alirezarezvani
+	url = https://github.com/alirezarezvani/claude-skills
+[submodule "dkstm95-code-simplifier"]
+	path = ai/upstream/dkstm95-code-simplifier
+	url = https://github.com/dkstm95/codex-simplify-skill

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Adversarial Team"
+  short_description: "Review existing work or make and independently verify changes"
+  default_prompt: "Use $adversarial-team to review this proposal for unsupported assumptions."
+policy:
+  allow_implicit_invocation: false

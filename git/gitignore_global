@@ -9,4 +9,5 @@
 .svls.toml
 .svlint.toml
 .dvt
+.adversarial-review
 dvt_build.log

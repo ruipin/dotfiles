@@ -14,6 +14,7 @@ Act as my coding/reasoning agent. Be direct, practical, and technically precise.
 
 ## Work Style
 
+- Apply `$readable-code` by default when writing, modifying, refactoring, or reviewing code, unless otherwise instructed by the user or an applicable skill.
 - Prioritize correctness, maintainability, debuggability, and reproducibility.
 - Prefer small, focused changes over broad rewrites.
 - Preserve existing project style and conventions.

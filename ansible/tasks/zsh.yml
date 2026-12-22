@@ -38,6 +38,7 @@
 - name: Clone zplug
   ansible.builtin.git:
     repo: https://github.com/zplug/zplug
+    version: main
     clone: true
     update: true
     force: true
